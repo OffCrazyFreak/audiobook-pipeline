@@ -1,4 +1,4 @@
-"""Check every narrated chapter against its text with Canary and flag dropped or invented text.
+"""Check every narrated chapter against its text with Whisper Large v3 Turbo and flag dropped or invented text.
 
 Usage: verify.py BOOK_WORK_DIR   (needs TRANSCRIBE_LIBRARY set; run with check_venv)
 Writes BOOK_WORK_DIR/verify.json.
@@ -26,14 +26,14 @@ HOLD_MISSING, HOLD_WER, HOLD_MIN_WORDS = 30, 0.15, 500
 
 
 def model_path():
-    """CANARY_MODEL, else the Q5_K_M file in the Hugging Face cache."""
-    if os.environ.get("CANARY_MODEL"):
-        return os.environ["CANARY_MODEL"]
+    """WHISPER_MODEL, else the Q8_0 file in the Hugging Face cache."""
+    if os.environ.get("WHISPER_MODEL"):
+        return os.environ["WHISPER_MODEL"]
     home = os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface"))
     cache = os.environ.get("HF_HUB_CACHE", os.path.join(home, "hub"))
-    found = glob.glob(os.path.join(cache, "models--handy-computer--canary-1b-v2-gguf/snapshots/*/canary-1b-v2-Q5_K_M.gguf"))
+    found = glob.glob(os.path.join(cache, "models--handy-computer--whisper-large-v3-turbo-gguf/snapshots/*/whisper-large-v3-turbo-Q8_0.gguf"))
     if not found:
-        raise SystemExit(f"Error: Canary model not found under {cache}; see Setup in the README or set CANARY_MODEL.")
+        raise SystemExit(f"Error: Whisper model not found under {cache}; see Setup in the README or set WHISPER_MODEL.")
     return found[0]
 
 
@@ -45,8 +45,8 @@ def norm(s):
     return [w.strip("'") for w in re.sub(r"[^a-z0-9' ]+", " ", s).split() if w.strip("'")]
 
 
-def split_at_pauses(pcm, sr=16000, target=25, window=8):
-    # Canary hallucinates past ~30-40 s, so cut near 25 s at the quietest 50 ms frame within the next 8 s.
+def split_at_pauses(pcm, sr=16000, target=22, window=7):
+    # Whisper reads 30 s windows, so cut near 22 s at the quietest 50 ms frame within the next 7 s.
     out, start, hop = [], 0, sr // 20
     while len(pcm) - start > (target + window) * sr:
         lo, hi = start + target * sr, start + (target + window) * sr
@@ -75,7 +75,7 @@ def main():
             texts, problems, pos = [], [], 0
             for seg in split_at_pauses(pcm):
                 try:
-                    texts.append(session.run(seg).text)
+                    texts.append(session.run(seg, language="en", timestamps="none").text)
                 except transcribe_cpp.errors.TranscribeError as e:
                     # A checker stall can also mean the narration itself loops here, so record where for a listen.
                     partial = getattr(e, "partial_result", None)

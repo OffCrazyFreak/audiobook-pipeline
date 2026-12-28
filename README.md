@@ -26,7 +26,7 @@ Paid text to speech charges per character, which adds up quickly over a whole bo
 ## Tech stack
 
 - **Narrator:** [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) on PyTorch with CUDA
-- **Checker:** [Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2) through [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) with Vulkan
+- **Checker:** [Whisper Large v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo) through [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) with Vulkan
 - **Books and audio:** PyMuPDF, Beautiful Soup, ffmpeg
 
 ## Setup
@@ -40,10 +40,10 @@ $ENV_DIR/gpu_env/bin/pip install -r envs/requirements-gpu.txt --extra-index-url 
 python3.12 -m venv $ENV_DIR/check_venv
 $ENV_DIR/check_venv/bin/pip install -r envs/requirements-check.txt
 mkdir -p $ENV_DIR/transcribe_cpp && curl -L https://github.com/handy-computer/transcribe.cpp/releases/download/v0.4.0/transcribe-native-0.4.0-linux-x86_64-cpu-vulkan.tar.gz | tar xz -C $ENV_DIR/transcribe_cpp
-$ENV_DIR/check_venv/bin/hf download handy-computer/canary-1b-v2-gguf canary-1b-v2-Q5_K_M.gguf
+$ENV_DIR/check_venv/bin/hf download handy-computer/whisper-large-v3-turbo-gguf whisper-large-v3-turbo-Q8_0.gguf
 ```
 
-Paths are set in `config.sh`; put machine-specific values in `config.local.sh` (git-ignored) or export them. `CANARY_MODEL` points at a different Canary file.
+Paths are set in `config.sh`; put machine-specific values in `config.local.sh` (git-ignored) or export them. `WHISPER_MODEL` points at a different Whisper file.
 
 ## Use
 
@@ -82,7 +82,7 @@ I recommend [Voice](https://github.com/PaulWoitaschek/Voice), a free and open so
 |---|---|---|
 | Extract | chapters and clean text from EPUB or PDF | `pipeline/extract.py` |
 | Narrate | Kokoro reads each chapter into a WAV | `pipeline/narrate.py` |
-| Check | Canary transcribes it and compares | `pipeline/verify.py` |
+| Check | Whisper transcribes it and compares | `pipeline/verify.py` |
 | Package | M4B with chapters and cover | `pipeline/narrate.py` |
 
 | Folder | Content |

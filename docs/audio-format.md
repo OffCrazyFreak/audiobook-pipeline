@@ -2,7 +2,7 @@
 
 New books are packaged straight from the narration WAVs as Opus 16 kbps mono (60 ms packets) in an M4B, about a fifth of the size of the AAC 70 kbps the first 196 books were made with (52 GB, 13 GB as Opus). Settings live in `pipeline/opus_settings.py`; `narrate.py` (new books) and `shrink_to_opus.py` (existing books) both use them.
 
-Tests on 5-minute excerpts of 1984 (word check with Canary, then by ear) compared Opus at 32, 24 and 16 kbps mono. 16 kbps was judged good enough for this narration; 24 kbps was more than enough and 32 kbps was not needed, so those were skipped. 60 ms packets are about 5% smaller than 20 ms and sounded the same; both play in Voice with working chapters, seeking and resume.
+Tests on 5-minute excerpts of 1984 (word check with Canary 1B v2, the checker at the time, then by ear) compared Opus at 32, 24 and 16 kbps mono. 16 kbps was judged good enough for this narration; 24 kbps was more than enough and 32 kbps was not needed, so those were skipped. 60 ms packets are about 5% smaller than 20 ms and sounded the same; both play in Voice with working chapters, seeking and resume.
 
 | Opus kbps | Share of the old size | Misheard words in the test |
 |---|---|---|
