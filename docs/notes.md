@@ -11,7 +11,7 @@
 | Item | Size | Where it comes from | Where it lives |
 |---|---|---|---|
 | Kokoro-82M voice model | 340 MB | Hugging Face `hexgrad/Kokoro-82M`; downloaded by itself on the first narration | `~/.cache/huggingface/hub` |
-| Canary 1B v2 GGUF (`canary-1b-v2-Q5_K_M.gguf`) | 798 MB | Hugging Face `handy-computer/canary-1b-v2-gguf` | `~/.cache/huggingface/hub` |
+| Whisper Large v3 Turbo GGUF (`whisper-large-v3-turbo-Q8_0.gguf`) | 886 MB | Hugging Face `handy-computer/whisper-large-v3-turbo-gguf` | `~/.cache/huggingface/hub` |
 | `gpu_env` (PyTorch CUDA 12.6, Kokoro, PyMuPDF) | about 7 GB | `envs/requirements-gpu.txt` | `$ENV_DIR/gpu_env` |
 | `check_venv` (transcribe-cpp wrapper) | 184 MB | `envs/requirements-check.txt` | `$ENV_DIR/check_venv` |
 | transcribe.cpp native library with Vulkan | 64 MB | GitHub release `handy-computer/transcribe.cpp` v0.4.0 | `$ENV_DIR/transcribe_cpp` |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The word check uses Whisper Large v3 Turbo instead of Canary 1B v2. Download the new model (see Setup); `CANARY_MODEL` is now `WHISPER_MODEL`.
+
 ## 1.0.0
 
 First public version.
