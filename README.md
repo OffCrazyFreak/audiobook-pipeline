@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/demo/pipeline-dark.svg">
-    <img src="docs/demo/pipeline-light.svg" alt="Ebooks are split into chapters, a local voice reads them, a second model listens back and holds a book with missing text, and the library shrinks from 52 GB to 13 GB" width="100%">
-  </picture>
-</p>
-
 # Audiobook pipeline
 
 **Turn your EPUB and PDF books into audiobooks on your own computer, and let a second model check that nothing got lost.**
@@ -14,6 +7,13 @@
 ## Description
 
 Paid text to speech charges per character, which adds up quickly over a whole bookshelf. This pipeline uses free models that run locally: no book leaves your machine, and narrating costs only electricity. It was built to narrate 196 books on a GTX 1060 6 GB, a graphics card from 2016.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/demo/pipeline-dark.svg">
+    <img src="docs/demo/pipeline-light.svg" alt="Ebooks are split into chapters, a local voice reads them, a second model listens back and holds a book with missing text, and the library shrinks from 52 GB to 13 GB" width="100%">
+  </picture>
+</p>
 
 ## Features
 
