@@ -8,3 +8,4 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 : "${TRANSCRIBE_LIBRARY:=$ENV_DIR/transcribe_cpp/transcribe-native-linux-x86_64-cpu-vulkan/libtranscribe.so}"
 : "${AUDIOBOOK_LIBRARY:=}"                      # your ebook folder; empty means see pipeline/paths.py
 export TRANSCRIBE_LIBRARY AUDIOBOOK_LIBRARY
+[ -z "${WHISPER_MODEL:-}" ] || export WHISPER_MODEL

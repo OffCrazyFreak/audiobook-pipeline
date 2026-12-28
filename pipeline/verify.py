@@ -64,6 +64,8 @@ def looks_cut(ops, words, wer):
 
 
 def main():
+    # Retries on a hard passage sample randomly; a fixed seed gives the same verdict every run.
+    repeatable = transcribe_cpp.WhisperRunOptions(seed=1)
     d = sys.argv[1]; res = {"chapters": []}; t0 = time.time()
     backend = os.environ.get("VERIFY_BACKEND", "auto")
     with full_speed(), transcribe_cpp.Model(model_path(), backend=backend) as model, model.session() as session:
@@ -75,7 +77,7 @@ def main():
             texts, problems, pos = [], [], 0
             for seg in split_at_pauses(pcm):
                 try:
-                    texts.append(session.run(seg, language="en", timestamps="none").text)
+                    texts.append(session.run(seg, language="en", timestamps="none", family=repeatable).text)
                 except transcribe_cpp.errors.TranscribeError as e:
                     # A checker stall can also mean the narration itself loops here, so record where for a listen.
                     partial = getattr(e, "partial_result", None)
